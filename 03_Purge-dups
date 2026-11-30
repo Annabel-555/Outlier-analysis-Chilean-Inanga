@@ -1,0 +1,52 @@
+minimap2 aligns reads to reference
+```
+#!/bin/bash -e
+#SBATCH --job-name=Gmac_minimap # Job name (shows up in the queue)
+#SBATCH --time=20:00:00      # Walltime (HH:MM:SS) 48h
+#SBATCH --mem=32G            # Memory in MB
+#SBATCH --cpus-per-task=16
+
+module load Miniforge3/25.3.1-0
+module purge && module load Miniforge3
+source $(conda info --base)/etc/profile.d/conda.sh
+export PYTHONNOUSERSITE=1
+conda activate /nesi/nobackup/uoo03737/annabel/summer26/conda_envs/bioTools
+module load SAMtools
+
+minimap2 \
+    -t 16 -ax map-hifi \
+    hifiasm/Gmac_full.p_ctg.fa Gmac_hifi_reads.fq.gz \
+    --secondary=no | samtools sort -m 5G -o asm_minimap_align.bam -T temp.ali \
+    2> minimap2_errors.log
+
+echo "alignment and file conversion complete"
+
+#minimap maps raw reads to asm, samtools converts to sorted bam?
+```
+
+stats for mapped reads
+
+```
+module load purge_dups
+module load minimap2
+pbcstat Gmac_aln.paf #produces PB.base.cov and PB.stat files
+calcuts PB.stat > cutoffs 2>calcults.log
+
+[M::calcuts] Find 14 peaks
+[M::calcuts] Merge local peaks and valleys: 3 peaks remain
+[M::calcuts] Remove peaks and valleys less than 5: 3 peaks remain
+[M::calcuts] Use top 3 frequent read depth
+[M::calcuts] Found a valley in the middle of the peaks, use two-peak mode
+```
+IDK what that's for
+
+split assembly and do self-self alignment
+
+```
+split_fa Gmac_full.p_ctg.fa > Gmac_asm.split
+minimap2 -xasm5 -DP Gmac_asm.split Gmac_asm.split | gzip -c - > Gmac_asm.split.self.paf.gz
+```
+
+Purge dups
+```
+
