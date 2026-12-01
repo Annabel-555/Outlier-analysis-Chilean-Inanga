@@ -1,4 +1,5 @@
 Hmmmm... didn't do this am I meant to do this
+I think I am so will have to redo the SNP calling stuff.. we'll see what it changes
 
 At some point I changed the name of the final assembly from purged.fa to ref.fa I THINK
 
