@@ -1,4 +1,4 @@
-Jellyfish
+#### Jellyfish
 ```
 #!/bin/bash -e
 
@@ -12,12 +12,13 @@ jellyfish count -m 21 -s 100M -t 4 -C <(zcat cutadaptedGmac_hifi_reads.fq.gz)
 jellyfish histo -t 4 mer_counts.jf > Gmac_reads.histo
 ```
 
+#### Genomescope2
 Input Gmac_reads.histo into GenomeScope2:
 http://genomescope.org/genomescope2.0/analysis.php?code=Z3N0pP5uS3c63ic3SLRA
 
 For some reason Ash only used the first 500, results here http://genomescope.org/genomescope2.0/analysis.php?code=GtVUc2yySwK4q0xRJqQR
 
-BUSCO
+#### BUSCO
 
 I used the actinopterygii database like it seemed to say in the manual
 ```
