@@ -74,3 +74,26 @@ bayescan_2.1 \
 
 echo "bayescan finished"
 ```
+
+#### Get positions of SNPs from VCF and then process in R
+
+whatever FINAL_GENOME is
+```
+grep -v "^#" ../00_data/FINAL_GENOME.fa | cut -f 1,2,3 > positions_for_bayescan_results.txt
+```
+### R stuff
+```
+
+```
+
+#### Also refilter VCF to make copy with only significant SNPs
+
+will have made significant_only_bayescan_stats.txt in the R stuff from the Bayescan output
+
+MAKE Sure YOU ARE USING the new filtered data
+```
+cut -f 3 significant_only_bayescan_stats.txt > sig_positions.txt
+
+vcftools --vcf filtered.recode.vcf --snps sig_positions.txt --out filtered_bayescansig --recode
+```
+
