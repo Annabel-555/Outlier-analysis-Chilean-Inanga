@@ -1,4 +1,4 @@
-Variant calling
+### Variant calling
 
 ```
 #!/bin/bash -e
@@ -21,7 +21,7 @@ module load Stacks
 ref_map.pl --samples . --popmap popmap.txt -o output_SNPcalling -T 8 -X "populations:--vcf"
 ```
 
-Rule filtering
+### Rule filtering
 ```
 vcftools --vcf populations.snps.vcf --max-missing 0.8 --maf 0.0001 --recode --out filtered
 vcftools --vcf filtered.recode.vcf --missing-indv --out filtered
