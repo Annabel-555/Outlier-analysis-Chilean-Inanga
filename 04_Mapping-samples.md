@@ -1,13 +1,16 @@
 got the SRA files using prefetch
+
+### Convert to fastq
 ```
 module load SAMtools
 fasterq-dump --split-files *.sra
 ```
 
-looked at fastqc and multiqc
+### fastqc and multiqc
 
 
-trimmed with trimmomatic (found the adapter through fastqc)
+### Trimmomatic 
+found the adapter through fastqc
 ```
 #!/bin/bash -e
 
@@ -28,7 +31,7 @@ java -jar ../../conda_envs/bioTools/share/trimmomatic-0.40-0/trimmomatic.jar SE 
 done
 ```
 
-looked again at fastqc and multiqc
+### Redo fastqc and multiqc
 ```
 for file in Estuarine/*trimmo.fastq; do
 fastqc --memory 5000 "$file" 
@@ -38,7 +41,10 @@ multiqc .
 ```
 
 followed https://github.com/ldutoit/RAD_snakemake/blob/main/Snakefile
+
+### minibwa
 mapped them to reference with minibwa
+```
 #!/bin/bash -e
 
 #SBATCH--job-name=estuarine_bwa
@@ -59,7 +65,7 @@ minibwa map -t8 ../../../ref.fa "$file" > "${file%.*}_bwa_output.sam"
 done
 ```
 
-then sort them with samtools sort
+### samtools sort
 ```
 #!/bin/bash -e
 
