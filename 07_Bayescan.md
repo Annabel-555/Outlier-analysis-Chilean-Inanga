@@ -1,0 +1,52 @@
+### Turn .vcf into .geste
+Is actually not simple
+
+#### PGDSpider
+download PGDSpider and unzip
+
+```
+java -Xmx1024m -Xms512m -jar ../../PGDSpider_3.0.0.0/PGDSpider3.jar
+```
+ig u can figure out from that where that jarfile is lol
+
+```
+java -Xmx1024m -Xms512m -jar ../../PGDSpider_3.0.0.0/PGDSpider3-cli.jar -inFile output_SNPcalling/filtered.recode.vcf -inFormat VCF -outFile .\bayescan_input.geste -outFormat GESTE_BAYE_SCAN
+```
+This made a template .spid file for me to fill in
+
+Didn't really know the answers tbh
+```
+# spid-file generated: Tue Dec 01 10:12:05 NZDT 2026
+
+# VCF Parser questions
+PARSER_FORMAT=VCF
+
+# Only output SNPs with a phred-scaled quality of at least:
+VCF_PARSER_QUAL_QUESTION=20
+# Include a file with population definitions:
+VCF_PARSER_POP_FILE_QUESTION=popmap.txt
+# What is the ploidy of the data? (DIPLOID/HAPLOID)
+VCF_PARSER_PLOIDY_QUESTION=DIPLOID
+# Output genotypes as missing if the phred-scale genotype quality is below:
+VCF_PARSER_GTQUAL_QUESTION=20
+# Do you want to include INDELS as STANDARD genetic markers? (TRUE/FALSE)
+VCF_PARSER_INDEL_QUESTION=TRUE
+# Do you want to include non-polymorphic SNPs? (TRUE/FALSE)
+VCF_PARSER_MONOMORPHIC_QUESTION=TRUE
+# Only output following individuals (ind1, ind2, ind4, ...):
+VCF_PARSER_IND_QUESTION=
+# Only input following regions (refSeqName:start:end, multiple regions: whitespace separated):
+VCF_PARSER_REGION_QUESTION=
+# Output genotypes as missing if the read depth of a position for the sample is below:
+VCF_PARSER_READ_QUESTION=20
+# Take most likely genotype if "PL" or "GL" is given in the genotype field? (TRUE/FALSE)
+VCF_PARSER_PL_QUESTION=TRUE
+# Do you want to exclude loci with only missing data? (TRUE/FALSE)
+VCF_PARSER_EXC_MISSING_LOCI_QUESTION=TRUE
+
+# GESTE / BayeScan Writer questions
+WRITER_FORMAT=GESTE_BAYE_SCAN
+
+GESTE_BAYE_SCAN_WRITER_DATA_TYPE_QUESTION=SNP
+```
+
