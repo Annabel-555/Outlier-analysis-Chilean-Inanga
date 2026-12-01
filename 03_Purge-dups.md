@@ -1,3 +1,4 @@
+### minimap2
 minimap2 aligns reads to reference
 ```
 #!/bin/bash -e
@@ -24,7 +25,7 @@ echo "alignment and file conversion complete"
 #minimap maps raw reads to asm, samtools converts to sorted bam?
 ```
 
-stats for mapped reads
+### stats for mapped reads
 
 ```
 module load purge_dups
@@ -40,14 +41,14 @@ calcuts PB.stat > cutoffs 2>calcults.log
 ```
 IDK what that's for
 
-split assembly and do self-self alignment
+### split assembly and do self-self alignment
 
 ```
 split_fa Gmac_full.p_ctg.fa > Gmac_asm.split
 minimap2 -xasm5 -DP Gmac_asm.split Gmac_asm.split | gzip -c - > Gmac_asm.split.self.paf.gz
 ```
 
-Purge dups
+### Purge dups
 ```
 purge_dups -2 -T cutoffs -c PB.base.cov Gmac_asm.split.self.paf.gz > dups.bed 2> purge_dups.log
 ```
@@ -138,7 +139,7 @@ Average segment length: 2137120.10
 # paths: 282
 ```
 
-Rerun BUSCO
+### Rerun BUSCO
 ```
 #!/bin/bash -e
 
