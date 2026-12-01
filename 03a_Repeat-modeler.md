@@ -3,6 +3,30 @@ I think I am so will have to redo the mapping and SNP calling stuff.. UGH
 
 At some point I changed the name of the final assembly from purged.fa to ref.fa I THINK
 
+### LongStitch
+```
+#!/bin/bash -e
+#SBATCH --job-name=longstitch # Job name (shows up in the queue)
+#SBATCH --time=10:00:00      # Walltime (HH:MM:SS) 48h
+#SBATCH --mem=8G
+#SBATCH --cpus-per-task=8
+
+module purge
+module load LongStitch
+
+longstitch run \
+        draft=purged reads=Gmac_hifi_reads \
+        t=8 \
+        out_prefix=Gmac_longstitch \
+        span=5 \ #or 10
+        dist=1000 \ #or lower
+        G=6e8 \
+        longmap=hifi \
+        2> longmap_err.log
+
+echo "run complete"
+```
+
 ```
 module load RepeatModeler
 module load RepeatMasker
