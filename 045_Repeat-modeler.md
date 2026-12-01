@@ -1,4 +1,4 @@
-I think I'm meant to do this
+Hmmmm... didn't do this am I meant to do this
 
 At some point I changed the name of the final assembly from purged.fa to ref.fa I THINK
 
