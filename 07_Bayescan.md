@@ -50,3 +50,26 @@ WRITER_FORMAT=GESTE_BAYE_SCAN
 GESTE_BAYE_SCAN_WRITER_DATA_TYPE_QUESTION=SNP
 ```
 
+### Actually run
+```
+java -Xmx1024m -Xms512m -jar ../../PGDSpider_3.0.0.0/PGDSpider3-cli.jar -inFile output_SNPcalling/filtered.recode.vcf -inFormat VCF -outFile bayescan_input.geste -outFormat GESTE_BAYE_SCAN -spid VCF_GESTE_BAYE_SCAN.spid
+```
+
+### Bayescan
+```
+#!/bin/bash -e
+#SBATCH --job-name=bayescan # Job name (shows up in the queue)
+#SBATCH --time=8:00:00      # Walltime (HH:MM:SS) 48h
+#SBATCH --mem=4G            # Memory in MB
+#SBATCH --cpus-per-task=2
+
+module purge
+
+module load BayeScan
+
+bayescan_2.1 \
+	-threads 4 \
+	bayescan_input.geste
+
+echo "bayescan finished"
+```
