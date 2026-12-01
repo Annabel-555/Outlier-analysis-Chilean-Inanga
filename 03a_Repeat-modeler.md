@@ -27,6 +27,7 @@ longstitch run \
 echo "run complete"
 ```
 
+### RepeatModeler
 ```
 module load RepeatModeler
 module load RepeatMasker
