@@ -28,6 +28,8 @@ echo "run complete"
 ```
 
 ### RepeatModeler
+
+This did NOT use the longstitch if you decide to do that you need to rerun from here
 ```
 module load RepeatModeler
 module load RepeatMasker
