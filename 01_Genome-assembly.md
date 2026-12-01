@@ -1,16 +1,16 @@
 ## Following Ash's code
 
-Convert to fastq
+#### Convert to fastq
 ```
 samtools fastq -@4 GmacPB1.hifi_reads.bam | pigz > Gmac_hifi_reads.fq.gz
 ```
 
-NanoComp
+#### NanoComp
 ```
 NanoComp --fastq Gmac_hifi_reads.fq.gz --names Gmac_PacBio_HiFi --outdir nanocomp_assembly_hifi
-
-Cutadapt
 ```
+
+#### Cutadapt
 ```
 #!/bin/bash -e
 
@@ -74,7 +74,7 @@ length	count	expect	max.err	error counts
 
 I didn't keep track of how many resources were actually used sorry >_<
 
-Hifiasm assembly
+#### Hifiasm assembly
 ```
 #!/bin/bash -e
 #SBATCH --job-name=Hifiasm # job name (shows up in the queue)
@@ -98,7 +98,7 @@ awk '/^S/{print ">"$2;print $3}' \
 
 echo "conversion done"
 ```
-gfastats
+#### gfastats
 ```
 module load gfastats/1.3.6-GCC-11.3.0
 gfastats GB_full.p_ctg.fa
