@@ -54,6 +54,7 @@ GESTE_BAYE_SCAN_WRITER_DATA_TYPE_QUESTION=SNP
 ```
 java -Xmx1024m -Xms512m -jar ../../PGDSpider_3.0.0.0/PGDSpider3-cli.jar -inFile output_SNPcalling/filtered.recode.vcf -inFormat VCF -outFile bayescan_input.geste -outFormat GESTE_BAYE_SCAN -spid VCF_GESTE_BAYE_SCAN.spid
 ```
+Yes this is a stupid output file name HAHA
 
 ### Bayescan
 ```
