@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=10
 #SBATCH --time=02:30:00
 
-module load Jellyfish
+module load Jellyfish/2.3.0
 jellyfish count -m 21 -s 100M -t 4 -C <(zcat cutadaptedGmac_hifi_reads.fq.gz)
 jellyfish histo -t 4 mer_counts.jf > Gmac_reads.histo
 ```
@@ -36,7 +36,7 @@ source $(conda info --base)/etc/profile.d/conda.sh
 export PYTHONNOUSERSITE=1
 conda activate /nesi/nobackup/uoo03737/annabel/summer26/conda_envs/bioTools
 
-module load BUSCO
+module load BUSCO/5.8.2
 busco -i Gmac_full.p_ctg.fa -m geno -c 8 -o Gmac_prepurg_BUSCO -l actinopterygii_odb12
 ```
 Output
