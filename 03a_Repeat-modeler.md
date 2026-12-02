@@ -27,6 +27,42 @@ longstitch run \
 echo "run complete"
 ```
 
+```
++++Assembly summary+++: 
+# scaffolds: 4305
+Total scaffold length: 604375896
+Average scaffold length: 140389.29
+Scaffold N50: 4670308
+Scaffold auN: 5771972.50
+Scaffold L50: 39
+Largest scaffold: 17619129
+Smallest scaffold: 1
+# contigs: 5899
+Total contig length: 602280188
+Average contig length: 102098.69
+Contig N50: 918445
+Contig auN: 1307506.31
+Contig L50: 173
+Largest contig: 5781279
+Smallest contig: 1
+# gaps in scaffolds: 1594
+Total gap length in scaffolds: 2095708
+Average gap length in scaffolds: 1314.75
+Gap N50 in scaffolds: 3119
+Gap auN in scaffolds: 4651.22
+Gap L50 in scaffolds: 172
+Largest gap in scaffolds: 15508
+Smallest gap in scaffolds: 20
+Base composition (A:C:G:T): 169390274:131843290:131908835:169137789
+GC content %: 43.79
+# soft-masked bases: 102
+# segments: 5899
+Total segment length: 602280188
+Average segment length: 102098.69
+# gaps: 1594
+# paths: 4305
+```
+
 ### RepeatModeler
 
 This did NOT use the longstitch if you decide to do that you need to rerun from here
