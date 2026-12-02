@@ -1,5 +1,7 @@
 ### minimap2
 minimap2 aligns reads to reference
+This used minimap2 2.31 and samtools 1.21 I think
+
 ```
 #!/bin/bash -e
 #SBATCH --job-name=Gmac_minimap # Job name (shows up in the queue)
@@ -26,10 +28,11 @@ echo "alignment and file conversion complete"
 ```
 
 ### stats for mapped reads
+purge_dups was 1.2.5
 
 ```
 module load purge_dups
-module load minimap2
+module load minimap2/2.30-GCC-12.3.0
 pbcstat Gmac_aln.paf #produces PB.base.cov and PB.stat files
 calcuts PB.stat > cutoffs 2>calcults.log
 
