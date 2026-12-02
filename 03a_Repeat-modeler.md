@@ -62,10 +62,9 @@ Average segment length: 102098.69
 # gaps: 1594
 # paths: 4305
 ```
+Same as Ash that sucks so am not going to use it
 
 ### RepeatModeler
-
-This did NOT use the longstitch if you decide to do that you need to rerun from here
 ```
 module load RepeatModeler
 module load RepeatMasker
