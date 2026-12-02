@@ -2,15 +2,19 @@
 
 ### Convert to fastq
 ```
+samtools/1.21
 samtools fastq -@4 GmacPB1.hifi_reads.bam | pigz > Gmac_hifi_reads.fq.gz
 ```
 
 ### NanoComp
 ```
+module load NanoComp/1.25.6
 NanoComp --fastq Gmac_hifi_reads.fq.gz --names Gmac_PacBio_HiFi --outdir nanocomp_assembly_hifi
 ```
 
 ### Cutadapt
+
+I was using conda way more than I needed I think lol. This used cutadapt/5.2
 ```
 #!/bin/bash -e
 
@@ -82,7 +86,7 @@ I didn't keep track of how many resources were actually used sorry >_<
 #SBATCH --mem=230G          # Memory in MB
 #SBATCH --cpus-per-task=128
 
-module load hifiasm
+module load hifiasm/0.25.0-r726
 
 hifiasm \
     -o hifiasm_Gmac_full \
