@@ -79,18 +79,20 @@ Run repeatmodeler
 #SBATCH --job-name=repeatmodeler # Job name (shows up in the queue)
 #SBATCH --time=48:00:00      # Walltime (HH:MM:SS) 48h
 #SBATCH --mail-user=hanan251@student.otago.ac.nz
-#SBATCH --mem=128G            # Memory in MB
-#SBATCH --cpus-per-task=128
+#SBATCH --mem=64G            # Memory in MB
+#SBATCH --cpus-per-task=32
+#SBATCH--mail-user=hanan251@student.otago.ac.nz
+#SBATCH--mail-type=BEGIN,END,FAIL
 
 module purge
 
 module load RepeatModeler
 
 RepeatModeler \
-	-database GmacDB \
-	-pa 128 \
-	-LTRStruct \
-	>& repeatmodeler_run.out
+        -database GmacDB \
+        -pa 64 \
+        -LTRStruct \
+        >& repeatmodeler_run.out
 ```
 
 ### RepeatMasker
