@@ -43,6 +43,12 @@ multiqc .
 followed https://github.com/ldutoit/RAD_snakemake/blob/main/Snakefile
 
 ### minibwa
+
+first need to index the genome
+```
+minibwa index purged_masked.fa
+```
+
 mapped them to reference with minibwa
 ```
 #!/bin/bash -e
