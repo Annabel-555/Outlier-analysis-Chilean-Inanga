@@ -62,7 +62,10 @@ echo "repeatmasking finished"
 
 
 ### gfastats
-
+```
+module load gfastats
+gfastats something.fa
+```
 
 ### coverage
 ```
