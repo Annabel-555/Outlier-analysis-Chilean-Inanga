@@ -161,6 +161,41 @@ conda activate /nesi/nobackup/uoo03737/annabel/summer26/conda_envs/bioTools
 module load BUSCO
 busco -i purged.fa -m geno -c 8 -o Gmac_purged_BUSCO -l actinopterygii_odb12
 ```
+Results
+```
+# BUSCO version is: 5.8.2
+# The lineage dataset is: actinopterygii_odb12 (Creation date: 2026-05-22, number of genomes: 75, number of BUSCOs: 7207)
+# Summarized benchmarking in BUSCO notation for file /nesi/nobackup/uoo03737/annabel/summer26/purged.fa
+# BUSCO was run in mode: euk_genome_min
+# Gene predictor used: miniprot
+
+        ***** Results: *****
+
+        C:96.2%[S:95.4%,D:0.8%],F:1.3%,M:2.4%,n:7207,E:3.5%
+        6936    Complete BUSCOs (C)     (of which 246 contain internal stop codons)
+        6875    Complete and single-copy BUSCOs (S)
+        61      Complete and duplicated BUSCOs (D)
+        97      Fragmented BUSCOs (F)
+        174     Missing BUSCOs (M)
+        7207    Total BUSCO groups searched
+
+Assembly Statistics:
+        282     Number of scaffolds
+        282     Number of contigs
+        602667867       Total length
+        0.000%  Percent gaps
+        6 MB    Scaffold N50
+        6 MB    Contigs N50
+
+
+Dependencies and versions:
+        hmmsearch: 3.3
+        bbtools: 39.01
+        miniprot_index: 0.18-r281
+        miniprot_align: 0.18-r281
+        python: sys.version_info(major=3, minor=11, micro=3, releaselevel='final', serial=0)
+        busco: 5.8.2
+```
 
 ### LongStitch
 ```
