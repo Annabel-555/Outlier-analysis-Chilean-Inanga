@@ -25,11 +25,14 @@ module purge
 module load RepeatModeler
 
 RepeatModeler \
+        -recoverDir RM_2206688.ThuDec31109262026 \
         -database GmacDB \
         -pa 64 \
         -LTRStruct \
         >& repeatmodeler_run.out
 ```
+
+Finished! after a very long time.
 
 ### RepeatMasker
 ```
@@ -37,21 +40,15 @@ RepeatModeler \
 #SBATCH --job-name=repeatmasker # Job name (shows up in the queue)
 #SBATCH --time=15:00:00      # Walltime (HH:MM:SS) 48h
 #SBATCH --mem=64G            # Memory in MB
-#SBATCH --cpus-per-task=36
+#SBATCH --cpus-per-task=64
 
-module load Miniforge3/25.3.1-0
-module purge && module load Miniforge3
-source $(conda info --base)/etc/profile.d/conda.sh
-export PYTHONNOUSERSITE=1
-
-conda activate /nesi/nobackup/uoo03737/annabel/summer26/conda_envs/bioTools
 module purge
 
 module load RepeatMasker
 
 RepeatMasker \
-        -xsmall
-        -pa 36 \
+        -xsmall \
+        -pa 64 \
         -gff \
         -lib consensi.fa.classified \
         -dir customMaskerOutput \
@@ -60,6 +57,9 @@ RepeatMasker \
 echo "repeatmasking finished"
 ~
 ```
+
+-xsmall makes it a soft-masked genome which we want. 
+
 
 gonna do gfastats on that to see what it looks like
 
