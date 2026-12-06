@@ -61,9 +61,10 @@ echo "repeatmasking finished"
 -xsmall makes it a soft-masked genome which we want. 
 
 
-gonna do gfastats on that to see what it looks like
+### gfastats
 
-Then look at coverage?
+
+### coverage
 ```
 samtools coverage polished_assembly.bam | awk 'NR>1{L=$3-$2+1;totL+=L;totD+=$7*L}END{print totD/totL}'
 ```
