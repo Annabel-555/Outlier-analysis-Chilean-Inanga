@@ -103,6 +103,8 @@ Average segment length: 2137120.10
 # paths: 282
 ```
 
+# purged.fa.masked is made which I then changed name to purged_masked.fa ! This one I used moving forwards
+
 ### coverage
 ```
 samtools coverage polished_assembly.bam | awk 'NR>1{L=$3-$2+1;totL+=L;totD+=$7*L}END{print totD/totL}'
