@@ -13,8 +13,7 @@ module load Miniforge3/25.3.1-0
 module purge && module load Miniforge3
 source $(conda info --base)/etc/profile.d/conda.sh
 export PYTHONNOUSERSITE=1
-
-conda activate /nesi/nobackup/uoo03737/annabel/summer26/conda_envs/bioTools
+conda activate /nesi/nobackup/uoo03737/annabel/envs
 
 module load Stacks
 
