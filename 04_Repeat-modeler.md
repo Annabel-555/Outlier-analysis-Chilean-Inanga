@@ -66,6 +66,42 @@ echo "repeatmasking finished"
 module load gfastats
 gfastats something.fa
 ```
+Results
+```
++++Assembly summary+++: 
+# scaffolds: 282
+Total scaffold length: 602667867
+Average scaffold length: 2137120.10
+Scaffold N50: 6973235
+Scaffold auN: 8244395.63
+Scaffold L50: 26
+Largest scaffold: 19572184
+Smallest scaffold: 14692
+# contigs: 282
+Total contig length: 602667867
+Average contig length: 2137120.10
+Contig N50: 6973235
+Contig auN: 8244395.63
+Contig L50: 26
+Largest contig: 19572184
+Smallest contig: 14692
+# gaps in scaffolds: 0
+Total gap length in scaffolds: 0
+Average gap length in scaffolds: 0.00
+Gap N50 in scaffolds: 0
+Gap auN in scaffolds: 0.00
+Gap L50 in scaffolds: 0
+Largest gap in scaffolds: 0
+Smallest gap in scaffolds: 0
+Base composition (A:C:G:T): 169509395:131919035:132005006:169234431
+GC content %: 43.79
+# soft-masked bases: 197905523
+# segments: 282
+Total segment length: 602667867
+Average segment length: 2137120.10
+# gaps: 0
+# paths: 282
+```
 
 ### coverage
 ```
