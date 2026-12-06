@@ -71,3 +71,5 @@ gfastats something.fa
 ```
 samtools coverage polished_assembly.bam | awk 'NR>1{L=$3-$2+1;totL+=L;totD+=$7*L}END{print totD/totL}'
 ```
+Realign reads to the genome I assume. 
+Nice. Could do jellyfish/genomescope too ig.
