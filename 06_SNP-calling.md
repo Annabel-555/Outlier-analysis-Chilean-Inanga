@@ -1,4 +1,5 @@
 ### Variant calling
+have to mkdir output_SNPcalling first
 
 ```
 #!/bin/bash -e
