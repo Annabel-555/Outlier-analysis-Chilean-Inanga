@@ -22,13 +22,13 @@ Didn't really know the answers tbh
 PARSER_FORMAT=VCF
 
 # Only output SNPs with a phred-scaled quality of at least:
-VCF_PARSER_QUAL_QUESTION=20
+VCF_PARSER_QUAL_QUESTION=
 # Include a file with population definitions:
 VCF_PARSER_POP_FILE_QUESTION=popmap.txt
 # What is the ploidy of the data? (DIPLOID/HAPLOID)
 VCF_PARSER_PLOIDY_QUESTION=DIPLOID
 # Output genotypes as missing if the phred-scale genotype quality is below:
-VCF_PARSER_GTQUAL_QUESTION=20
+VCF_PARSER_GTQUAL_QUESTION=
 # Do you want to include INDELS as STANDARD genetic markers? (TRUE/FALSE)
 VCF_PARSER_INDEL_QUESTION=TRUE
 # Do you want to include non-polymorphic SNPs? (TRUE/FALSE)
@@ -38,7 +38,7 @@ VCF_PARSER_IND_QUESTION=
 # Only input following regions (refSeqName:start:end, multiple regions: whitespace separated):
 VCF_PARSER_REGION_QUESTION=
 # Output genotypes as missing if the read depth of a position for the sample is below:
-VCF_PARSER_READ_QUESTION=20
+VCF_PARSER_READ_QUESTION=
 # Take most likely genotype if "PL" or "GL" is given in the genotype field? (TRUE/FALSE)
 VCF_PARSER_PL_QUESTION=TRUE
 # Do you want to exclude loci with only missing data? (TRUE/FALSE)
@@ -52,7 +52,8 @@ GESTE_BAYE_SCAN_WRITER_DATA_TYPE_QUESTION=SNP
 
 ### Actually run
 ```
-java -Xmx1024m -Xms512m -jar ../../PGDSpider_3.0.0.0/PGDSpider3-cli.jar -inFile output_SNPcalling/filtered.recode.vcf -inFormat VCF -outFile bayescan_input.geste -outFormat GESTE_BAYE_SCAN -spid VCF_GESTE_BAYE_SCAN.spid
+java -Xmx1024m -Xms512m -jar PGDSpider_3.0.0.0/PGDSpider3-cli.jar -inFile ../Variant_calling/output_SNPcalling/filtered.recode.vcf -inFormat VCF
+ -outFile TRYAGAIN_bayescan_input.geste -outFormat GESTE_BAYE_SCAN -spid VCF_GESTE_BAYE_SCAN.spid
 ```
 Yes this is a stupid output file name HAHA
 
