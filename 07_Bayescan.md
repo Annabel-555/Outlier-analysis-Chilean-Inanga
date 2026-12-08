@@ -1,3 +1,5 @@
+ahhhh I've gotten confused
+
 ### Turn .vcf into .geste
 Is actually not simple
 
