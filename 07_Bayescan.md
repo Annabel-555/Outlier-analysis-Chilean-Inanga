@@ -76,6 +76,31 @@ bayescan_2.1 \
 echo "bayescan finished"
 ```
 
+```
+#!/bin/bash -e
+#SBATCH --job-name=nocut_bayescan_PO1000 # Job name (shows up in the queue)
+#SBATCH --time=8:00:00      # Walltime (HH:MM:SS) 48h
+#SBATCH --mem=1G            # Memory in MB
+#SBATCH --cpus-per-task=4
+
+module load Miniforge3/25.3.1-0
+module purge && module load Miniforge3
+source $(conda info --base)/etc/profile.d/conda.sh
+export PYTHONNOUSERSITE=1
+conda activate /nesi/nobackup/uoo03737/annabel/fish/env     
+module purge
+
+module load BayeScan
+
+bayescan_2.1 \
+-pr_odds 1000 \
+	-threads 4 \
+        -o NOCUT_bayescan_PO_1000 \
+	TRYAGAIN_bayescan_input.geste
+
+echo "bayescan finished"
+```
+
 #### Get positions of SNPs from VCF and then process in R
 
 whatever FINAL_GENOME is
